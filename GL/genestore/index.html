@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genestore | Elettronica e casa</title>
+  <link rel="icon" href="assets/genestore-symbol.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="site-inner">
+      <a href="index.html"><img class="logo" src="assets/genestore-logo.svg" alt="Genestore"></a>
+      <nav>
+        <a href="index.html" class="active">Offerte</a>
+        <a href="index.html#tv">TV e audio</a>
+        <a href="index.html#casa">Casa</a>
+        <a href="ordini.html">I miei ordini</a>
+        <a href="app.html">App</a>
+      </nav>
+      <div class="search">Cerca prodotti e marche</div>
+      <div class="user"><span class="avatar" data-customer-initial>G</span> Ciao, <span data-customer-first>Giulia</span></div>
+      <button class="icon-button" data-settings title="Impostazioni demo">Impostazioni demo</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>La tecnologia che ti serve, consegnata quando vuoi tu</h1>
+        <p>Consegna Genestore Express in fasce di 4 ore, ritiro in negozio gratuito e resi entro 30 giorni.</p>
+        <a class="button" href="ordini.html">Vai ai tuoi ordini</a>
+        <a class="button secondary" href="app.html" style="margin-left:8px">Scopri l'app</a>
+      </div>
+      <img class="art" src="assets/hero-living.svg" alt="">
+    </section>
+
+    <section class="perks">
+      <div class="perk"><strong>Genestore Express</strong>Scegli giorno e fascia oraria della consegna</div>
+      <div class="perk"><strong>Resi facili</strong>30 giorni per cambiare idea, ritiro gratuito</div>
+      <div class="perk"><strong>Genestore Club</strong>Punti su ogni acquisto e vantaggi Gold</div>
+      <div class="perk"><strong>Notifiche WhatsApp</strong>Aggiornamenti su consegne e rimborsi</div>
+    </section>
+
+    <h2 id="tv">Più venduti in TV e audio</h2>
+    <section class="products">
+      <article class="product">
+        <div class="pic"><img src="assets/tv-x55.svg" alt=""></div>
+        <span class="tag">Novità</span>
+        <span class="name">Smart TV OLED 55" Genestore Vision X55</span>
+        <span class="price">1.199,00 €</span>
+      </article>
+      <article class="product">
+        <div class="pic"><img src="assets/soundbar-s300.svg" alt=""></div>
+        <span class="tag">Abbinalo alla TV</span>
+        <span class="name">Soundbar Genestore Sound S300</span>
+        <span class="price">299,00 €</span>
+      </article>
+      <article class="product" id="casa">
+        <div class="pic"><img src="assets/robot-r7.svg" alt=""></div>
+        <span class="tag">Casa smart</span>
+        <span class="name">Robot aspirapolvere Genestore Clean R7</span>
+        <span class="price">349,00 €</span>
+      </article>
+      <article class="product">
+        <div class="pic"><img src="assets/headphones-h2.svg" alt=""></div>
+        <span class="tag">-20%</span>
+        <span class="name">Cuffie wireless Genestore Pulse H2</span>
+        <span class="price">159,00 €</span>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site">Genestore è un retailer fittizio creato per una demo Genesys Cloud. Prodotti, prezzi e dati sono inventati.</footer>
+
+  <script src="config.js"></script>
+  <script src="genestore.js"></script>
+  <script>
+    Genestore.init({ context: { channel: "web", entry_point: "", order_number: "" } });
+  </script>
+</body>
+</html>

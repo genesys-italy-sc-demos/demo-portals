@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I miei ordini | Genestore</title>
+  <link rel="icon" href="assets/genestore-symbol.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="site-inner">
+      <a href="index.html"><img class="logo" src="assets/genestore-logo.svg" alt="Genestore"></a>
+      <nav>
+        <a href="index.html">Offerte</a>
+        <a href="index.html#tv">TV e audio</a>
+        <a href="index.html#casa">Casa</a>
+        <a href="ordini.html" class="active">I miei ordini</a>
+        <a href="app.html">App</a>
+      </nav>
+      <div class="search">Cerca prodotti e marche</div>
+      <div class="user"><span class="avatar" data-customer-initial>G</span> Ciao, <span data-customer-first>Giulia</span></div>
+      <button class="icon-button" data-settings title="Impostazioni demo">Impostazioni demo</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title"><h1>I miei ordini</h1><span>1 ordine negli ultimi 30 giorni</span></div>
+
+    <section class="order">
+      <div class="order-head">
+        <div><span>Ordine</span><strong id="order-number">GS-2026-48213</strong></div>
+        <div><span>Effettuato il</span><strong id="order-date"></strong></div>
+        <div><span>Totale</span><strong>1.498,00 €</strong></div>
+        <div><span>Consegna</span><strong>Via Paolo Sarpi 18, 20154 Milano</strong></div>
+        <div><span>Tracciamento</span><strong>GSX-48213-IT</strong></div>
+      </div>
+
+      <div class="item">
+        <div class="pic"><img src="assets/tv-x55.svg" alt=""></div>
+        <div>
+          <h3>Smart TV OLED 55" Genestore Vision X55</h3>
+          <span class="status late">In ritardo</span>
+          <p>Prevista per <span id="tv-planned"></span>, ora stimata per <strong id="tv-estimated"></strong>.</p>
+          <p>Il corriere ha segnalato un rallentamento nel centro di smistamento di Bologna.</p>
+          <div class="track"><i class="on"></i><i class="on"></i><i class="warn"></i><i></i></div>
+        </div>
+        <div class="item-actions">
+          <button class="button green" data-chat>Scegli una nuova fascia</button>
+          <span style="font-size:13px;color:var(--muted);text-align:center">1.199,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="pic"><img src="assets/soundbar-s300.svg" alt=""></div>
+        <div>
+          <h3>Soundbar Genestore Sound S300</h3>
+          <span class="status done">Consegnato</span>
+          <p>Consegnato <span id="sb-delivered"></span>.</p>
+          <div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        </div>
+        <div class="item-actions">
+          <button class="button secondary" data-chat>Segnala un problema</button>
+          <span style="font-size:13px;color:var(--muted);text-align:center">299,00 €</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="help">Hai bisogno di aiuto con questo ordine? Gea, l'assistente virtuale Genestore, conosce già i dettagli: apri la chat in basso a destra.</div>
+  </main>
+
+  <footer class="site">Genestore è un retailer fittizio creato per una demo Genesys Cloud. Prodotti, prezzi e dati sono inventati.</footer>
+
+  <script src="config.js"></script>
+  <script src="genestore.js"></script>
+  <script>
+    const G = Genestore;
+    document.getElementById("order-date").textContent = G.shortDate(G.addWorkingDays(-5));
+    document.getElementById("tv-planned").textContent = G.dayLabel(G.addWorkingDays(-1));
+    document.getElementById("tv-estimated").textContent = G.dayLabel(G.addWorkingDays(4));
+    document.getElementById("sb-delivered").textContent = G.dayLabel(G.addWorkingDays(-2));
+    const orderContext = { channel: "web", entry_point: "ordine_in_ritardo", order_number: "GS-2026-48213" };
+    G.init({ context: orderContext });
+    document.querySelectorAll("[data-chat]").forEach((b) => (b.onclick = () => G.openChat(orderContext)));
+    G.simulatedOffer("La consegna della tua Smart TV è in ritardo: vuoi che ti aiuti a scegliere una nuova fascia?", orderContext);
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Genestore</title>
+  <link rel="icon" href="assets/genestore-symbol.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="site-inner">
+      <a href="index.html"><img class="logo" src="assets/genestore-logo.svg" alt="Genestore"></a>
+      <nav>
+        <a href="index.html">Offerte</a>
+        <a href="index.html#tv">TV e audio</a>
+        <a href="index.html#casa">Casa</a>
+        <a href="ordini.html">I miei ordini</a>
+        <a href="app.html" class="active">App</a>
+      </nav>
+      <div class="search">Cerca prodotti e marche</div>
+      <button class="icon-button" data-settings title="Impostazioni demo">Impostazioni demo</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-stage">
+      <div class="copy">
+        <h1>L'app Genestore</h1>
+        <p>Ordini, consegne e assistenza in tasca. Quando una consegna cambia, l'app te lo dice subito e Gea è pronta ad aiutarti.</p>
+        <ol>
+          <li>Tra pochi secondi arriva la notifica della consegna in ritardo.</li>
+          <li>Tocca la notifica: si apre la chat con Gea, che conosce già l'ordine.</li>
+          <li>Scegli la nuova fascia e ricevi la conferma su WhatsApp.</li>
+        </ol>
+        <button class="button green" id="replay">Invia di nuovo la notifica</button>
+      </div>
+      <div class="phone"><iframe id="app" src="app/index.html" title="App Genestore"></iframe></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="genestore.js"></script>
+  <script>
+    Genestore.init({ messenger: false, notice: true });
+    document.getElementById("replay").onclick = () => document.getElementById("app").contentWindow.showNotification(500);
+  </script>
+</body>
+</html>

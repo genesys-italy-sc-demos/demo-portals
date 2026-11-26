@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genestore</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    body { background: #fff; font-size: 15px; height: 100vh; overflow: hidden; }
+    .statusbar { display: flex; justify-content: space-between; padding: 16px 30px 6px; font-weight: 600; font-size: 14px; }
+    .top { padding: 10px 20px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .top img { height: 26px; }
+    .top .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 600; }
+    .scroll { overflow-y: auto; height: calc(100vh - 150px); padding: 0 18px 20px; }
+    .greet { font-size: 22px; font-weight: 700; margin: 4px 0 14px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .card h4 { margin: 0 0 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .line { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 8px 0; }
+    .line + .line { border-top: 1px solid var(--line); }
+    .line .pic { background: var(--bg); border-radius: 10px; padding: 6px; }
+    .line strong { display: block; font-size: 14px; }
+    .line small { color: var(--muted); }
+    .promo { background: var(--green); color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .promo strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 74px; border-top: 1px solid var(--line); display: flex; justify-content: space-around; align-items: center; font-size: 11px; color: var(--muted); background: #fff; padding-bottom: 12px; }
+    .tabbar span.on { color: var(--green); font-weight: 600; }
+    .push {
+      position: absolute; top: 48px; left: 10px; right: 10px; z-index: 20;
+      background: rgba(250, 250, 250, .96); backdrop-filter: blur(8px);
+      border-radius: 20px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+      display: grid; grid-template-columns: 38px 1fr; gap: 10px; cursor: pointer;
+      transform: translateY(-160%); transition: transform .45s cubic-bezier(.2, .9, .3, 1.2);
+    }
+    .push.show { transform: none; }
+    .push img { width: 38px; height: 38px; border-radius: 9px; }
+    .push .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .push strong { font-size: 14px; display: block; margin: 2px 0; }
+    .push p { margin: 0; font-size: 13px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="statusbar"><span id="clock">9:41</span><span>5G ▮▮▮</span></div>
+  <div class="push" id="push">
+    <img src="../assets/genestore-symbol.svg" alt="">
+    <div>
+      <div class="meta"><span>GENESTORE</span><span>ora</span></div>
+      <strong>La tua Smart TV arriverà in ritardo</strong>
+      <p>Il corriere ha segnalato un rallentamento. Tocca per scegliere una nuova fascia con Gea.</p>
+    </div>
+  </div>
+
+  <div class="top">
+    <img src="../assets/genestore-logo.svg" alt="Genestore">
+    <span class="avatar" data-customer-initial>G</span>
+  </div>
+
+  <div class="scroll">
+    <div class="greet">Ciao <span data-customer-first>Giulia</span>!</div>
+    <div class="card">
+      <h4>Ordine GS-2026-48213</h4>
+      <div class="line">
+        <div class="pic"><img src="../assets/tv-x55.svg" alt=""></div>
+        <div><strong>Smart TV OLED 55" Vision X55</strong><small style="color:var(--red)">In ritardo · stimata <span id="tv-estimated"></span></small></div>
+      </div>
+      <div class="line">
+        <div class="pic"><img src="../assets/soundbar-s300.svg" alt=""></div>
+        <div><strong>Soundbar Sound S300</strong><small>Consegnata <span id="sb-delivered"></span></small></div>
+      </div>
+    </div>
+    <div class="promo"><strong>Genestore Club Gold</strong>Hai 1.498 punti: consegna Express gratuita sul prossimo ordine.</div>
+    <div class="card">
+      <h4>Per te</h4>
+      <div class="line">
+        <div class="pic"><img src="../assets/headphones-h2.svg" alt=""></div>
+        <div><strong>Cuffie wireless Pulse H2</strong><small>159,00 € · -20%</small></div>
+      </div>
+      <div class="line">
+        <div class="pic"><img src="../assets/robot-r7.svg" alt=""></div>
+        <div><strong>Robot aspirapolvere Clean R7</strong><small>349,00 €</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar"><span class="on">Home</span><span>Cerca</span><span>Ordini</span><span>Club</span><span>Profilo</span></div>
+
+  <script src="../config.js"></script>
+  <script src="../genestore.js"></script>
+  <script>
+    const G = Genestore;
+    document.getElementById("tv-estimated").textContent = G.dayLabel(G.addWorkingDays(4));
+    document.getElementById("sb-delivered").textContent = G.dayLabel(G.addWorkingDays(-2));
+    document.getElementById("clock").textContent = new Date().toLocaleTimeString("it-IT", { hour: "numeric", minute: "2-digit" });
+    const appContext = { channel: "app", entry_point: "notifica_app", order_number: "GS-2026-48213" };
+    G.init({ context: { channel: "app", entry_point: "", order_number: "" }, notice: false });
+    const push = document.getElementById("push");
+    window.showNotification = (delay) => {
+      push.classList.remove("show");
+      setTimeout(() => push.classList.add("show"), delay);
+    };
+    push.onclick = () => { push.classList.remove("show"); G.openChat(appContext); };
+    showNotification(3000);
+  </script>
+</body>
+</html>
