@@ -65,7 +65,9 @@
 
   // ---------------------------------------------------------------- Messenger
   let context = {};
-  function loadMessenger() {
+  let messengerReady = false;
+  let openWhenReady = false;
+  function loadMessenger(hideLauncher) {
     if (!configured) return;
     (function (g, e, n, es, ys) {
       g["_genesysJs"] = e;
@@ -81,7 +83,16 @@
       environment: settings.environment,
       deploymentId: settings.deploymentId,
     });
+    window.Genesys("subscribe", "Messenger.ready", () => {
+      messengerReady = true;
+      if (openWhenReady) showMessenger();
+    });
+    if (hideLauncher) window.Genesys("subscribe", "Launcher.ready", () => window.Genesys("command", "Launcher.hide"));
     pushContext();
+  }
+  function showMessenger() {
+    openWhenReady = false;
+    window.Genesys("command", "Messenger.open", {}, () => {}, () => {});
   }
   function pushContext() {
     if (!configured || !window.Genesys) return;
@@ -102,7 +113,8 @@
       openSettings("Per aprire la chat inserisci il deployment Messenger della tua org.");
       return;
     }
-    window.Genesys("command", "Messenger.open", {}, () => {}, () => {});
+    if (messengerReady) showMessenger();
+    else openWhenReady = true;
   }
   function newSession() {
     Object.keys(localStorage).filter((k) => k !== STORE).forEach((k) => localStorage.removeItem(k));
@@ -198,8 +210,8 @@
       document.body.prepend(bar);
     }
     setContext(options.context || {});
-    if (options.messenger !== false) loadMessenger();
+    if (options.messenger !== false) loadMessenger(options.hideLauncher);
   }
 
-  window.Genestore = { settings, configured, init, setContext, openChat, openSettings, simulatedOffer, addWorkingDays, dayLabel, shortDate };
+  window.Genestore = { settings, configured, init, setContext, openChat, openSettings, newSession, simulatedOffer, addWorkingDays, dayLabel, shortDate };
 })();

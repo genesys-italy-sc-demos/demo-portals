@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>App Genestore</title>
+  <script>if (matchMedia("(max-width: 700px)").matches) location.replace("app/" + location.search);</script>
   <link rel="icon" href="assets/genestore-symbol.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -34,6 +35,16 @@
           <li>Scegli la nuova fascia e ricevi la conferma su WhatsApp.</li>
         </ol>
         <button class="button green" id="replay">Invia di nuovo la notifica</button>
+        <div class="on-phone">
+          <img id="qr" alt="QR code dell'app Genestore" width="132" height="132">
+          <div>
+            <strong>Sul telefono</strong>
+            Inquadra il codice: l'app si apre con le stesse impostazioni demo. Aggiungila alla schermata Home
+            (Safari: Condividi → Aggiungi alla schermata Home; Chrome: menu → Installa app) per usarla a tutto schermo
+            con le notifiche di sistema.
+            <a id="app-link" href="app/">Apri l'app</a>
+          </div>
+        </div>
       </div>
       <div class="phone"><iframe id="app" src="app/index.html" title="App Genestore"></iframe></div>
     </section>
@@ -44,6 +55,12 @@
   <script>
     Genestore.init({ messenger: false, notice: true });
     document.getElementById("replay").onclick = () => document.getElementById("app").contentWindow.showNotification(500);
+    const s = Genestore.settings;
+    const share = new URLSearchParams({ customerName: s.customerName, customerPhone: s.customerPhone });
+    if (Genestore.configured) { share.set("deploymentId", s.deploymentId); share.set("environment", s.environment); }
+    const appUrl = new URL(`app/?${share}`, location.href).href;
+    document.getElementById("app-link").href = appUrl;
+    document.getElementById("qr").src = `https://api.qrserver.com/v1/create-qr-code/?size=264x264&margin=8&data=${encodeURIComponent(appUrl)}`;
   </script>
 </body>
 </html>
